@@ -1,0 +1,20 @@
+{
+  "name": "server",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "@shift-exchange/types": "workspace:*",
+    "@trpc/server": "^11.0.0",
+    "express": "^4.21.2",
+    "superjson": "^2.2.2",
+    "zod": "^3.25.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
