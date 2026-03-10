@@ -49,6 +49,8 @@ A shift exchange works in four steps:
 
 ## Getting Started
 
+You can download the files and work on them in your local environment using any tools or resources you would normally use if this were your own side project. This includes AI tools, documentation, libraries, and other developer resources. We are not evaluating whether you code without assistance — we are evaluating how you build, reason, and make decisions. Please be ready to explain your implementation choices, trade-offs, and any tools you used.
+
 ```bash
 # Install dependencies
 pnpm install
@@ -86,25 +88,21 @@ Open `apps/web/src/pages/Exchange.tsx`. The comment at the top of the file descr
 
 ## Evaluation Criteria
 
-| Criterion            | What we look for                                                |
-| -------------------- | --------------------------------------------------------------- |
-| **Correctness**      | All four flows work end-to-end without errors                   |
-| **TypeScript**       | Strict types, no `any`, no type assertions to avoid real errors |
-| **Code quality**     | Readable, well-named, appropriately factored                    |
-| **Architecture**     | Backend validation, clean separation of concerns                |
-| **UX**               | Loading states, error messages, sensible flow                   |
-| **Product thinking** | Edge cases considered, consistent state after mutations         |
+| Criterion            | What we look for                                                    |
+| -------------------- | ------------------------------------------------------------------- |
+| **Correctness**      | All four flows work end-to-end without errors                       |
+| **TypeScript**       | Strict types, no `any`, no type assertions to avoid real errors     |
+| **Code quality**     | Readable, well-named, appropriately factored                        |
+| **Architecture**     | Backend validation, clean separation of concerns                    |
+| **UX**               | Loading states, error messages, sensible flow, intuitive UI         |
+| **Product thinking** | Edge cases considered, consistent state after mutations             |
+| **Communication**    | Clear explanation of decisions, trade-offs, and ideas in `NOTES.md` |
 
 ---
 
 ## Submission
 
-Please send either:
-
-- A **zip** of the project (exclude `node_modules/`)
-- A link to a **private GitHub repository**
-
-Include a short `NOTES.md` file (see below).
+You can download the code and work on it locally, but please submit it via HackerRank.
 
 ---
 
@@ -128,7 +126,7 @@ Examples (not required):
 • Adding validation rules (Are all and any exchanges valid?)
 • Improving the schedule UI
 • Allowing shift exchanges directly from the schedule page
-• Adding the ability to request shifts
+• Adding the ability to request shifts from colleagues
 • Enhancing the exchange workflow
 • Adding unit tests
 • Improving type safety or architecture
