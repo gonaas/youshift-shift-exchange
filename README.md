@@ -4,7 +4,7 @@ Welcome! This is a take-home coding assignment for the **Founding Full-Stack Eng
 
 ## About YouShift
 
-YouShift helps hospitals and care facilities manage complex staff scheduling. One of its most-used features is **shift exchange**: a nurse who can't work a shift posts it publicly, colleagues offer one of their own shifts in return, and the original nurse accepts the best fit. This assignment asks you to build a simplified version of that flow.
+YouShift helps hospitals and care facilities manage complex staff scheduling. One of its most-used features is **shift exchange**: a clinician who can't work a shift posts it publicly, colleagues offer one of their own shifts in return, and the original clinician accepts the best fit. This assignment asks you to build a simplified version of that flow.
 
 ---
 
@@ -21,29 +21,29 @@ A shift exchange works in four steps:
 
 ## What's Provided vs. What You Implement
 
-| Area | Status | Description |
-|---|---|---|
-| `packages/types/src/index.ts` | PROVIDED | Domain interfaces + Zod input schemas |
-| `apps/server/src/db/seed.ts` | PROVIDED | 5 users, 18 slots, seeded exchanges |
-| `apps/server/src/db/store.ts` | PROVIDED | In-memory store with read/write helpers |
-| `apps/server/src/trpc.ts` | PROVIDED | tRPC init, context (userId=1 hardcoded) |
-| `apps/server/src/routers/shifts.ts` | PROVIDED | `shifts.list`, `shifts.listMyAssignments` |
-| `apps/server/src/routers/users.ts` | PROVIDED | `users.list` |
-| `apps/web/src/components/ShiftCard.tsx` | PROVIDED | Typed card component |
-| `apps/web/src/pages/Schedule.tsx` | PROVIDED | Working schedule page |
-| `apps/server/src/routers/exchange.ts` | **YOUR TASK** | Implement 4 tRPC procedures |
-| `apps/web/src/pages/Exchange.tsx` | **YOUR TASK** | Build the exchange board UI |
+| Area                                    | Status        | Description                               |
+| --------------------------------------- | ------------- | ----------------------------------------- |
+| `packages/types/src/index.ts`           | PROVIDED      | Domain interfaces + Zod input schemas     |
+| `apps/server/src/db/seed.ts`            | PROVIDED      | 5 users, 18 slots, seeded exchanges       |
+| `apps/server/src/db/store.ts`           | PROVIDED      | In-memory store with read/write helpers   |
+| `apps/server/src/trpc.ts`               | PROVIDED      | tRPC init, context (userId=1 hardcoded)   |
+| `apps/server/src/routers/shifts.ts`     | PROVIDED      | `shifts.list`, `shifts.listMyAssignments` |
+| `apps/server/src/routers/users.ts`      | PROVIDED      | `users.list`                              |
+| `apps/web/src/components/ShiftCard.tsx` | PROVIDED      | Typed card component                      |
+| `apps/web/src/pages/Schedule.tsx`       | PROVIDED      | Working schedule page                     |
+| `apps/server/src/routers/exchange.ts`   | **YOUR TASK** | Implement 4 tRPC procedures               |
+| `apps/web/src/pages/Exchange.tsx`       | **YOUR TASK** | Build the exchange board UI               |
 
 ---
 
 ## Domain Concepts
 
-| Term | Meaning |
-|---|---|
-| `SectionSlot` | A named time block (e.g. "Morning – Day 1", 08:00–16:00) |
-| `ShiftAssignment` | Links a slot to a user (`assignedUserId`) |
-| `ShiftExchange` | A posted request to swap an assignment; starts `open` |
-| `ExchangeOffer` | A response to an exchange, offering another assignment |
+| Term              | Meaning                                                  |
+| ----------------- | -------------------------------------------------------- |
+| `SectionSlot`     | A named time block (e.g. "Morning – Day 1", 08:00–16:00) |
+| `ShiftAssignment` | Links a slot to a user (`assignedUserId`)                |
+| `ShiftExchange`   | A posted request to swap an assignment; starts `open`    |
+| `ExchangeOffer`   | A response to an exchange, offering another assignment   |
 
 ---
 
@@ -86,20 +86,21 @@ Open `apps/web/src/pages/Exchange.tsx`. The comment at the top of the file descr
 
 ## Evaluation Criteria
 
-| Criterion | What we look for |
-|---|---|
-| **Correctness** | All four flows work end-to-end without errors |
-| **TypeScript** | Strict types, no `any`, no type assertions to avoid real errors |
-| **Code quality** | Readable, well-named, appropriately factored |
-| **Architecture** | Backend validation, clean separation of concerns |
-| **UX** | Loading states, error messages, sensible flow |
-| **Product thinking** | Edge cases considered, consistent state after mutations |
+| Criterion            | What we look for                                                |
+| -------------------- | --------------------------------------------------------------- |
+| **Correctness**      | All four flows work end-to-end without errors                   |
+| **TypeScript**       | Strict types, no `any`, no type assertions to avoid real errors |
+| **Code quality**     | Readable, well-named, appropriately factored                    |
+| **Architecture**     | Backend validation, clean separation of concerns                |
+| **UX**               | Loading states, error messages, sensible flow                   |
+| **Product thinking** | Edge cases considered, consistent state after mutations         |
 
 ---
 
 ## Submission
 
 Please send either:
+
 - A **zip** of the project (exclude `node_modules/`)
 - A link to a **private GitHub repository**
 
@@ -112,14 +113,36 @@ Include a short `NOTES.md` file (see below).
 Please create a `NOTES.md` file at the root with brief answers to:
 
 1. What trade-offs did you make and why?
-2. What would you add or improve with more time?
-3. Any questions you'd ask before building this in production?
+2. How much time did this take you? (Please be honest – more or less time isn't good or bad)
+3. What would you add or improve with more time?
+4. Any questions you'd ask before building this in production?
+
+---
+
+The assignment is intentionally open-ended.
+
+Beyond the basic functionality, feel free to improve the system in any ways you think would make the product better.
+
+Examples (not required):
+
+• Adding validation rules (Are all and any exchanges valid?)
+• Improving the schedule UI
+• Allowing shift exchanges directly from the schedule page
+• Adding the ability to request shifts
+• Enhancing the exchange workflow
+• Adding unit tests
+• Improving type safety or architecture
+• Adding small UX improvements
+
+We are particularly interested in how you think about product design, edge cases, and system structure.
+
+Please briefly describe any improvements or trade-offs in NOTES.md.
 
 ---
 
 ## Tips
 
-- **Time-box**: Aim for 3–4 hours. A working feature with clear code beats a polished but incomplete one.
+- **Time-box**: Aim for 3–4 hours.
 - **Show your thinking**: Comments, commit messages, and `NOTES.md` are all signals.
 - **Function over beauty**: Tailwind classes are there; use them or ignore them as you see fit.
 - **Ask if stuck**: If something in the setup is unclear, reach out rather than spending an hour on config.
