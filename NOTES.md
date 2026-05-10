@@ -34,6 +34,15 @@ Beyond the calendar grid, the page surfaces two persistent panels: "My offers" (
 **Calendar grid vs. a flat list**
 The Exchange page uses a 7-day × 3-shift-type grid as the primary surface instead of a simple feed. The reason is practical: to decide whether to offer, accept, or reject a shift swap, you need to see your own schedule in context. A list tells you a shift exists; a calendar tells you whether taking it creates a conflict or leaves you with a double shift. Clinical staff think in schedules. The context panel slides in on cell selection and shows the relevant action (Post / Offer / Accept / Cancel) based on ownership and exchange state.
 
+**Reciprocal swap only**
+The system requires both parties to offer a shift — there is no unilateral coverage model ("just take my shift"). Clinical teams sometimes need one-sided coverage (sick calls, emergencies); that's a separate primitive — an open request without a paired slot — and a different product flow. Keeping the model strictly reciprocal preserves data symmetry and avoids the fairness problem of tracking who owes whom a shift across time. Coverage-only is a feature for a later iteration, not a missing piece of this one.
+
+**Global feed, no eligibility filter**
+Eligibility filtering — same ward, same licence, max-hours rules — is a product decision before it's an engineering one. Who owns those rules? Hospital HR? Each unit's charge nurse? Until that's defined, hardcoding a filter would bake in assumptions that vary by organisation. The current feed is intentionally unfiltered: it's for browsing, not curated matching. The configurable constraint pipeline mentioned in "What I'd add" is where this lives once the rules are defined.
+
+**Poster chooses, not first-offer-wins**
+Multiple nurses can offer a shift simultaneously; the poster reviews and picks one. First-offer-wins would be simpler — no pending state, no rejection flow — but it removes agency from the poster, which matters in clinical settings where staff know each other and role compatibility isn't just a data field. The cost is a more complex offer lifecycle (pending → accepted / rejected / withdrawn); the gain is the poster making an informed decision rather than a race condition deciding for them.
+
 **Extra procedures beyond the 4-procedure spec**
 
 | Addition | Reason |
@@ -43,15 +52,6 @@ The Exchange page uses a 7-day × 3-shift-type grid as the primary surface inste
 | `exchange.rejectOffer` | Lets the poster explicitly reject a single offer rather than waiting for an accept to bulk-reject the rest. |
 | `exchange.listMyOffers` | Lets the sidebar show offers Alice sent so she can track their status. |
 | Unit tests (34) | Each use case has a dedicated test file using a fake repo. Covers the happy path and every error code. |
-
-**Reciprocal swap only**
-The system requires both parties to offer a shift — there is no unilateral coverage model ("just take my shift"). Clinical teams sometimes need one-sided coverage (sick calls, emergencies); that's a separate primitive — an open request without a paired slot — and a different product flow. Keeping the model strictly reciprocal preserves data symmetry and avoids the fairness problem of tracking who owes whom a shift across time. Coverage-only is a feature for a later iteration, not a missing piece of this one.
-
-**Global feed, no eligibility filter**
-Eligibility filtering — same ward, same licence, max-hours rules — is a product decision before it's an engineering one. Who owns those rules? Hospital HR? Each unit's charge nurse? Until that's defined, hardcoding a filter would bake in assumptions that vary by organisation. The current feed is intentionally unfiltered: it's for browsing, not curated matching. The configurable constraint pipeline mentioned in "What I'd add" is where this lives once the rules are defined.
-
-**Poster chooses, not first-offer-wins**
-Multiple nurses can offer a shift simultaneously; the poster reviews and picks one. First-offer-wins would be simpler — no pending state, no rejection flow — but it removes agency from the poster, which matters in clinical settings where staff know each other and role compatibility isn't just a data field. The cost is a more complex offer lifecycle (pending → accepted / rejected / withdrawn); the gain is the poster making an informed decision rather than a race condition deciding for them.
 
 ---
 
