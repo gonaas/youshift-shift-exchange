@@ -1,0 +1,23 @@
+{
+  "skill_name": "software-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Estoy construyendo una app de delivery con FastAPI — pedidos, pagos, notificaciones y stock. Cada vez que se confirma un pedido hay que cobrar, bajar el stock, mandar email al cliente y registrar en analytics. ¿Qué arquitectura uso?",
+      "expected_output": "ADR con Hexagonal + EDA in-process. Debe incluir estructura de directorios Python, ports para OrderRepository/PaymentGateway/Notifier/StockService, y explicar por qué EDA evita que PlaceOrderUseCase llame directamente a 4 servicios.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Tengo un monolito Rails con lógica de negocio mezclada en los controllers y los modelos ActiveRecord tienen validaciones de negocio, callbacks y queries SQL todo junto. El equipo quiere refactorizarlo pero no podemos parar la producción ni hacer un rewrite completo. ¿Por dónde empezamos?",
+      "expected_output": "Plan de migración incremental hacia hexagonal: extraer lógica a service objects/plain Ruby, luego definir ports alrededor de ActiveRecord, reemplazar un adapter a la vez. No debe recomendar rewrite completo.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Voy a hacer un backend NestJS para un SaaS B2B con módulos de facturación, usuarios con roles, reportes multi-tenant y webhooks a sistemas externos. Somos 3 devs. ¿Hexagonal tiene sentido aquí? ¿Microservicios o monolito?",
+      "expected_output": "Recomendar monolito modular con hexagonal + DI Container (NestJS modules). Desaconsejar microservicios para 3 devs. Mostrar estructura de módulos NestJS con ports para InvoiceRepository, WebhookNotifier, ReportGenerator.",
+      "files": []
+    }
+  ]
+}

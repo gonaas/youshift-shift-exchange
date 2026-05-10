@@ -49,7 +49,7 @@ A shift exchange works in four steps:
 
 ## Getting Started
 
-You can download the files and work on them in your local environment using any tools or resources you would normally use if this were your own side project. This includes AI tools, documentation, libraries, and other developer resources. We are not evaluating whether you code without assistance — we are evaluating how you build, reason, and make decisions. Please be ready to explain your implementation choices, trade-offs, and any tools you used.
+You work on this assignment in your local environment using any tools or resources you would normally use if this were your own side project. This includes AI tools, documentation, libraries, and other developer resources. We are not evaluating whether you code without assistance — we are evaluating how you build, reason, and make decisions. Please be ready to explain your implementation choices, trade-offs, and any tools you used.
 
 ```bash
 # Install dependencies
@@ -102,7 +102,12 @@ Open `apps/web/src/pages/Exchange.tsx`. The comment at the top of the file descr
 
 ## Submission
 
-You can download the code and work on it locally, but please submit it via HackerRank.
+Please send either:
+
+- A **zip** of the project (exclude `node_modules/`)
+- A link to a **private GitHub repository** (shared with @jotaachm) or similar.
+
+Include a short `NOTES.md` file (see below).
 
 ---
 
