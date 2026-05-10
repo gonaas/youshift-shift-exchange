@@ -17,15 +17,17 @@ import {
 // In-memory mutable state
 // ---------------------------------------------------------------------------
 
+type Mutable<T> = { -readonly [K in keyof T]: T[K] }
+
 let users: User[] = [...seedUsers]
 let slots: SectionSlot[] = [...seedSlots]
-let assignments: ShiftAssignment[] = [...seedAssignments]
-let exchanges: ShiftExchange[] = [...seedExchanges]
-let offers: ExchangeOffer[] = [...seedOffers]
+let assignments: Mutable<ShiftAssignment>[] = [...seedAssignments]
+let exchanges:   Mutable<ShiftExchange>[]   = [...seedExchanges]
+let offers:      Mutable<ExchangeOffer>[]   = [...seedOffers]
 
 // Auto-increment counters
 let nextExchangeId = 4
-let nextOfferId = 2
+let nextOfferId = 6
 
 // ---------------------------------------------------------------------------
 // Exported db object — namespaced read/write helpers

@@ -5,37 +5,37 @@ import { z } from 'zod'
 // ---------------------------------------------------------------------------
 
 export interface User {
-  id: number
-  name: string
+  readonly id: number
+  readonly name: string
 }
 
 export interface SectionSlot {
-  id: number
-  label: string
-  startTime: string
-  endTime: string
+  readonly id: number
+  readonly label: string
+  readonly startTime: string
+  readonly endTime: string
 }
 
 export interface ShiftAssignment {
-  id: number
-  sectionSlotId: number
-  assignedUserId: number
+  readonly id: number
+  readonly sectionSlotId: number
+  readonly assignedUserId: number
 }
 
 export interface ShiftExchange {
-  id: number
-  postedAssignmentId: number
-  postedByUserId: number
-  status: 'open' | 'accepted' | 'cancelled'
-  offers: ExchangeOffer[]
+  readonly id: number
+  readonly postedAssignmentId: number
+  readonly postedByUserId: number
+  readonly status: 'open' | 'accepted' | 'cancelled'
+  readonly offers: ExchangeOffer[]
 }
 
 export interface ExchangeOffer {
-  id: number
-  exchangeId: number
-  offeredAssignmentId: number
-  offeringUserId: number
-  status: 'pending' | 'accepted' | 'rejected'
+  readonly id: number
+  readonly exchangeId: number
+  readonly offeredAssignmentId: number
+  readonly offeringUserId: number
+  readonly status: 'pending' | 'accepted' | 'rejected'
 }
 
 // ---------------------------------------------------------------------------
@@ -43,22 +43,22 @@ export interface ExchangeOffer {
 // ---------------------------------------------------------------------------
 
 export interface SlotWithAssignment {
-  slot: SectionSlot
-  assignment: ShiftAssignment | null
-  assignedUser: User | null
+  readonly slot: SectionSlot
+  readonly assignment: ShiftAssignment | null
+  readonly assignedUser: User | null
 }
 
 export interface OfferWithDetail {
-  offer: ExchangeOffer
-  offeredSlot: SectionSlot
-  offeringUser: User
+  readonly offer: ExchangeOffer
+  readonly offeredSlot: SectionSlot
+  readonly offeringUser: User
 }
 
 export interface ExchangeWithDetail {
-  exchange: ShiftExchange
-  postedSlot: SectionSlot
-  postedByUser: User
-  offers: OfferWithDetail[]
+  readonly exchange: ShiftExchange
+  readonly postedSlot: SectionSlot
+  readonly postedByUser: User
+  readonly offers: OfferWithDetail[]
 }
 
 // ---------------------------------------------------------------------------

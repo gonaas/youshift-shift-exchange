@@ -9,23 +9,23 @@
   },
   "dependencies": {
     "@shift-exchange/types": "workspace:*",
-    "@tanstack/react-query": "^5.74.4",
-    "@trpc/client": "^11.0.0",
-    "@trpc/react-query": "^11.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.0",
-    "superjson": "^2.2.2",
-    "zod": "^3.25.1"
+    "@tanstack/react-query": "5.74.4",
+    "@trpc/client": "11.0.0",
+    "@trpc/react-query": "11.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.0",
+    "superjson": "2.2.2",
+    "zod": "3.25.1"
   },
   "devDependencies": {
-    "@types/react": "^18.3.21",
-    "@types/react-dom": "^18.3.5",
-    "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.2"
+    "@types/react": "18.3.21",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.3",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.8.3",
+    "vite": "6.3.2"
   }
 }

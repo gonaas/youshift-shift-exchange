@@ -1,7 +1,7 @@
 import { router } from './trpc'
-import { usersRouter } from './routers/users'
-import { shiftsRouter } from './routers/shifts'
-import { exchangeRouter } from './routers/exchange'
+import { usersRouter } from './user/infrastructure/users'
+import { shiftsRouter } from './shift/infrastructure/http/router'
+import { exchangeRouter } from './exchange/infrastructure/http/router'
 
 export const appRouter = router({
   users: usersRouter,

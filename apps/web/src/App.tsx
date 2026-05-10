@@ -1,8 +1,8 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom'
-import { trpc, trpcClient, queryClient } from './lib/trpc'
-import Schedule from './pages/Schedule'
-import Exchange from './pages/Exchange'
+import { trpc, trpcClient, queryClient } from './shared/lib/trpc'
+import Schedule from './schedule/pages/Schedule'
+import Exchange from './exchange/pages/Exchange'
 
 function Nav() {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -33,7 +33,7 @@ export default function App() {
         <BrowserRouter>
           <div className="min-h-screen bg-gray-50">
             <Nav />
-            <main className="max-w-5xl mx-auto px-6 py-8">
+            <main className="max-w-7xl mx-auto px-6 py-8">
               <Routes>
                 <Route path="/" element={<Schedule />} />
                 <Route path="/schedule" element={<Schedule />} />
